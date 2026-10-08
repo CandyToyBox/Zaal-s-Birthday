@@ -16,7 +16,8 @@ import { motion } from 'motion/react';
 import confetti from 'canvas-confetti';
 
 // --- Constants ---
-const PAYPAL_PAYMENT_LINK = "https://www.paypal.com/paypalme/YOUR_LINK_HERE"; // Placeholder
+const PAYPAL_PAYMENT_LINK = "https://paypal.com/paypalme/zaalpanthaki";
+const GIVETH_LINK = "https://giveth.io/project/sustaining-zao-festivals-creativity-technology";
 
 const COLORS = {
   zabalRed: '#DC2626',
@@ -181,12 +182,12 @@ function WallDecor() {
       </mesh>
       <Text
         position={[0, 3, 0.1]}
-        fontSize={1}
+        fontSize={0.7}
         color={COLORS.zabalWhite}
         anchorX="center"
         anchorY="middle"
       >
-        ZABAL
+        ZAO FESTIVALS
       </Text>
       
       {/* Geometric Triangles */}
@@ -471,20 +472,27 @@ function PartyRoom({ onGiftClick }: { onGiftClick: () => void }) {
  */
 const UIOverlay = ({ onGiftClick }: { onGiftClick: () => void }) => {
   return (
-    <div className="absolute inset-0 pointer-events-none flex flex-col justify-between p-6 md:p-12 text-white">
+    <div className="absolute inset-0 pointer-events-none flex flex-col justify-between p-4 sm:p-6 md:p-12 text-white overflow-y-auto overflow-x-hidden">
       {/* Header */}
       <motion.div 
         initial={{ opacity: 0, y: -20 }} 
         animate={{ opacity: 1, y: 0 }}
         className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
       >
-        <div className="flex items-center gap-4">
-          <div className="bg-red-600 px-6 py-3 font-varsity text-4xl italic tracking-tighter border-2 border-white shadow-[6px_6px_0px_white] rotate-[-2deg]">
-            ZABAL
-          </div>
+        <div className="flex items-center gap-3 md:gap-4">
+          <img
+            src="/zao/zabal-z.png"
+            alt="ZABAL"
+            className="w-14 h-14 md:w-16 md:h-16 rounded-lg shadow-[4px_4px_0px_white] rotate-[-3deg]"
+          />
+          <img
+            src="/zao/the-zao-logo.png"
+            alt="The ZAO"
+            className="w-16 h-16 md:w-20 md:h-20 rounded-lg"
+          />
           <div>
-            <h1 className="text-2xl font-black uppercase tracking-tighter text-yellow-400">ZAO-STOCK</h1>
-            <p className="text-[10px] text-blue-300 font-bold tracking-widest bg-blue-900/50 px-2 py-0.5 rounded">ZAO FESTIVALS • EST. 2024</p>
+            <h1 className="text-xl md:text-2xl font-black uppercase tracking-tighter text-yellow-400">ZAOstock</h1>
+            <p className="text-[10px] text-blue-300 font-bold tracking-widest bg-blue-900/50 px-2 py-0.5 rounded">ZAO FESTIVALS</p>
           </div>
         </div>
       </motion.div>
@@ -495,60 +503,143 @@ const UIOverlay = ({ onGiftClick }: { onGiftClick: () => void }) => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.5, type: 'spring' }}
-          className="max-w-md bg-black/60 backdrop-blur-xl p-10 border-2 border-white/20 rounded-[2.5rem] pointer-events-auto relative overflow-hidden"
+          className="w-full max-w-md bg-black/70 backdrop-blur-xl p-6 sm:p-8 md:p-10 border-2 border-white/20 rounded-3xl sm:rounded-[2.5rem] pointer-events-auto relative overflow-hidden"
         >
           {/* Subtle decoration in card */}
           <div className="absolute top-0 right-0 w-32 h-32 bg-red-600/20 blur-3xl -z-10" />
-          
-          <h2 className="text-5xl font-black mb-6 leading-none italic uppercase tracking-tighter text-white">
-            Gift Zaal for <br /><span className="text-red-500 font-varsity">ZAO-STOCK</span>
+
+          {/* Zaal avatar */}
+          <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-5">
+            <img
+              src="/zao/zaal-avatar.jpeg"
+              alt="Zaal"
+              className="w-14 h-14 sm:w-20 sm:h-20 rounded-full border-2 border-yellow-400 object-cover shadow-[0_0_20px_rgba(250,204,21,0.4)]"
+            />
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-yellow-400 font-bold">Birthday Drop</p>
+              <p className="text-sm text-white font-bold">May 1 / Maine in October</p>
+            </div>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 sm:mb-6 leading-none italic uppercase tracking-tighter text-white">
+            Gift Zaal for <br /><span className="text-red-500">ZAOstock</span>
           </h2>
-          <p className="text-yellow-400 font-black text-lg mb-6 leading-tight">
-            Help fuel the biggest celebration in Ellsworth, Maine.
+          <p className="text-yellow-400 font-black text-base sm:text-lg mb-4 sm:mb-6 leading-tight">
+            A community-built music festival in Ellsworth, Maine.
           </p>
-          <div className="space-y-4 mb-8">
+          <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
             <p className="text-gray-300 text-sm leading-relaxed">
-              Zaal is throwing <strong>ZAO-STOCK</strong>: a community-powered festival on <span className="text-white font-bold">October 3, 2026</span>.
+              Zaal is throwing <strong>ZAOstock</strong>: a community-powered festival on <span className="text-white font-bold">October 3, 2026</span>.
             </p>
             <p className="text-gray-400 text-xs italic">
-              Your gift directly powers the stage, the artists, and the community vibe that makes ZAO legendary.
+              Your gift goes to artist pay and materials for the event.
             </p>
           </div>
           
-          <button 
+          <button
             onClick={onGiftClick}
-            className="w-full bg-red-600 hover:bg-white hover:text-black text-white font-black py-5 px-8 rounded-2xl transition-all shadow-[0_0_40px_rgba(220,38,38,0.3)] flex items-center justify-center gap-3 group text-xl"
+            className="w-full bg-red-600 hover:bg-white hover:text-black text-white font-black py-4 sm:py-5 px-6 sm:px-8 rounded-2xl transition-all shadow-[0_0_40px_rgba(220,38,38,0.3)] flex items-center justify-center gap-3 group text-lg sm:text-xl"
           >
-            SEND BIRTHDAY GIFT
-            <span className="group-hover:translate-x-2 transition-transform text-2xl">⚡</span>
+            SEND VIA PAYPAL
+            <span className="group-hover:translate-x-2 transition-transform text-2xl">→</span>
           </button>
-          
+
+          <a
+            href={GIVETH_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 w-full block bg-white/[0.08] hover:bg-white/[0.16] text-white font-bold py-3 px-6 rounded-xl transition-all text-center text-sm"
+          >
+            Send crypto via Giveth →
+          </a>
+
           <div className="mt-6 flex justify-center gap-4 grayscale opacity-50">
-            <div className="text-[8px] font-bold border border-white px-2 py-1 uppercase">Web3</div>
+            <div className="text-[8px] font-bold border border-white px-2 py-1 uppercase">ZAOstock</div>
             <div className="text-[8px] font-bold border border-white px-2 py-1 uppercase">Music</div>
             <div className="text-[8px] font-bold border border-white px-2 py-1 uppercase">Community</div>
           </div>
         </motion.div>
       </div>
 
-      {/* Footer Info */}
-      <motion.div 
+      {/* Photo strip */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8 }}
+        className="mt-6 grid grid-cols-3 gap-2 max-w-2xl mx-auto pointer-events-auto"
+      >
+        <img
+          src="/zao/wavewarz-banner.jpg"
+          alt="WaveWarZ stage"
+          className="w-full h-20 md:h-28 object-cover rounded-lg border border-white/20 opacity-90 hover:opacity-100 transition-opacity"
+        />
+        <img
+          src="/zao/wavewarz-zaal.jpg"
+          alt="Zaal performing at WaveWarZ"
+          className="w-full h-20 md:h-28 object-cover rounded-lg border border-white/20 opacity-90 hover:opacity-100 transition-opacity"
+        />
+        <img
+          src="/zao/zabal-art.jpeg"
+          alt="ZABAL"
+          className="w-full h-20 md:h-28 object-cover rounded-lg border border-white/20 opacity-90 hover:opacity-100 transition-opacity"
+        />
+      </motion.div>
+
+      {/* Ecosystem brand-pill grid */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1 }}
+        className="mt-6 max-w-3xl mx-auto pointer-events-auto"
+      >
+        <p className="text-[10px] uppercase tracking-[0.25em] text-gray-500 text-center mb-3 font-bold">
+          The ZAO ecosystem
+        </p>
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+          <a href="https://zaoos.com" target="_blank" rel="noopener noreferrer" className="bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.08] rounded-lg p-2 flex flex-col items-center gap-1 transition-colors group">
+            <img src="/zao/the-zao-logo.png" alt="The ZAO" className="w-10 h-10 object-contain" />
+            <span className="text-[8px] uppercase tracking-wider text-gray-400 group-hover:text-white">The ZAO</span>
+          </a>
+          <a href="https://zaostock.com" target="_blank" rel="noopener noreferrer" className="bg-yellow-500/[0.08] hover:bg-yellow-500/[0.18] border border-yellow-500/30 rounded-lg p-2 flex flex-col items-center gap-1 transition-colors group">
+            <span className="text-[10px] font-black text-yellow-400 mt-1">ZAOstock</span>
+            <span className="text-[8px] uppercase tracking-wider text-gray-400 group-hover:text-white">Oct 3 2026</span>
+          </a>
+          <a href="https://wavewarz.com" target="_blank" rel="noopener noreferrer" className="bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.08] rounded-lg p-2 flex flex-col items-center gap-1 transition-colors group">
+            <img src="/zao/wavewarz-logo.png" alt="WaveWarZ" className="w-10 h-10 object-contain" />
+            <span className="text-[8px] uppercase tracking-wider text-gray-400 group-hover:text-white">WaveWarZ</span>
+          </a>
+          <a href="https://zaoos.com" target="_blank" rel="noopener noreferrer" className="bg-red-500/[0.08] hover:bg-red-500/[0.18] border border-red-500/30 rounded-lg p-2 flex flex-col items-center gap-1 transition-colors group">
+            <img src="/zao/zabal-z.png" alt="ZAO Festivals" className="w-10 h-10 object-contain" />
+            <span className="text-[8px] uppercase tracking-wider text-gray-400 group-hover:text-white">ZAO Festivals</span>
+          </a>
+          <a href="https://bettercallzaal.com" target="_blank" rel="noopener noreferrer" className="bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.08] rounded-lg p-2 flex flex-col items-center gap-1 transition-colors group">
+            <span className="text-[10px] font-black text-white mt-1">BCZ</span>
+            <span className="text-[8px] uppercase tracking-wider text-gray-400 group-hover:text-white">BetterCallZaal</span>
+          </a>
+          <a href="https://pressreleasemarketplace.com" target="_blank" rel="noopener noreferrer" className="bg-white/[0.04] hover:bg-white/[0.12] border border-white/[0.08] rounded-lg p-2 flex flex-col items-center gap-1 transition-colors group">
+            <span className="text-[10px] font-black text-white mt-1">PRM</span>
+            <span className="text-[8px] uppercase tracking-wider text-gray-400 group-hover:text-white">PR Marketplace</span>
+          </a>
+        </div>
+      </motion.div>
+
+      {/* Shoutout to Samantha + festival info */}
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="mt-8 flex flex-col md:flex-row justify-between items-center gap-6 border-t-2 border-white/10 pt-8"
+        transition={{ delay: 1.2 }}
+        className="mt-6 flex flex-col md:flex-row justify-between items-center gap-3 border-t border-white/10 pt-4 pointer-events-auto"
       >
-        <div className="text-xs font-black text-gray-500 italic tracking-[0.2em] flex gap-4 flex-wrap justify-center">
-          <span>THE ZAO</span>
-          <span className="text-red-600">•</span>
-          <span>WAVEWARZ</span>
-          <span className="text-red-600">•</span>
-          <span>THE ZABAL</span>
-          <span className="text-red-600">•</span>
-          <span>BETTERCALL ZAAL STRATEGIES</span>
-        </div>
+        <a
+          href="https://x.com/candytoyboxyt"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs text-gray-400 hover:text-yellow-400 transition-colors"
+        >
+          Birthday page designed by <span className="text-yellow-400 font-bold">Samantha (@candytoyboxyt)</span> · iterated with Zaal
+        </a>
         <div className="text-[10px] text-gray-600 font-mono tracking-tighter">
-          ZAO-STOCK 2026 • BUILT FOR THE ARTISTS
+          ZAOstock 2026 · Ellsworth ME · Oct 3
         </div>
       </motion.div>
     </div>
@@ -565,7 +656,7 @@ export default function App() {
     <div className="relative w-full h-screen bg-[#0a0a20] overflow-hidden font-sans">
       {/* 3D Viewport */}
       <div className="absolute inset-0">
-        <Canvas shadows gl={{ antialias: true }}>
+        <Canvas shadows dpr={[1, 1.5]} gl={{ antialias: true, powerPreference: 'low-power' }}>
           <Suspense fallback={<Text color="white" position={[0,0,0]}>LOADING PARTY...</Text>}>
             <PartyRoom onGiftClick={handleGiftClick} />
           </Suspense>
